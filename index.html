@@ -24,9 +24,9 @@
 <body>
 <main>
   <h1>MyGarage Privacy Policy</h1>
-  <p class="meta">Effective 13 November 2026</p>
+  <p class="meta">Effective 26 November 2026</p>
 
-  <p>This policy explains how the MyGarage Android app, made by DC Techs, handles your information. Signing in is optional. If you do not sign in, MyGarage has no account and sends nothing to us: what you enter stays on your phone, and DC Techs cannot see it. If you choose to sign in with Google, your records and files are copied to our server so you can restore them on a new phone. This policy covers both cases.</p>
+  <p>This policy explains how the MyGarage Android app, made by DC Techs, handles your information. You can use MyGarage as a guest or sign in with Google. Signing in gives DC Techs your Google account's email address, name and id. Your records and files stay on your phone, and DC Techs cannot see them, unless you sign in and turn on Backup and sync. With backup on, they are copied to our server so you can restore them on a new phone. This policy covers both cases.</p>
 
   <h2>Who we are</h2>
   <p>MyGarage is developed by DC Techs. For any privacy question or request, email <a href="mailto:dc.techs.in@gmail.com">dc.techs.in@gmail.com</a>.</p>
@@ -41,24 +41,24 @@
     <li>Service, fuel and expense records, and the bills and receipts you attach to them</li>
     <li>Reminders and their schedules</li>
   </ul>
-  <p>This information is used only to show your records, suggest document dates, calculate figures such as mileage, and send your reminders. We do not sell or share it. The app has no advertising and no analytics of our own.</p>
+  <p>This information is used only to show your records, suggest document dates, calculate figures such as mileage, and send your reminders. We do not sell or share it. On the free plan the app shows ads from Google AdMob, described under "Ads on the free plan" below; your records are never part of them. The app has no analytics of our own.</p>
 
-  <h2>Signing in and cloud sync (optional)</h2>
-  <p>You can sign in with your Google account to back up your records and sync them between phones. This is off until you sign in. If you never sign in, nothing in this section applies to you.</p>
+  <h2>Signing in and backup (both optional)</h2>
+  <p>You can use MyGarage as a guest, without an account: nothing about you or your records is sent to us. If you sign in with your Google account, the app asks whether to turn on Backup and sync, which backs up your records and syncs them between phones. Backup is off until you turn it on, and you can turn it off again in the app. With backup off, nothing about your records or files is sent to us.</p>
   <p>When you sign in:</p>
   <ul>
     <li>The app sends the Google ID token to the MyGarage server, at dctech.space, over HTTPS. The server checks it with Google.</li>
-    <li>The server stores your Google account id, your email address and the name on your Google account. It uses them to know which cloud copy is yours and, if you share a garage, to show your name on an invite. We do not receive your Google password.</li>
-    <li>Your records (vehicles, documents, reminders, service, fuel and expense entries, and the rest of what is listed above) are encrypted on your phone and sent to the server, which keeps them in a Neon Postgres database. The database also holds, in plain form, the type of each record, a random record id and the time it was last changed.</li>
-    <li>Your files (document scans, bills, PDFs and vehicle photos) are encrypted on your phone and stored in Cloudflare R2. Each file is stored under a random id, with no name, registration number or document type.</li>
-    <li>The server also keeps the size of each file and whether its upload finished, so it can apply the storage limits.</li>
+    <li>The server stores your Google account id, your email address and the name on your Google account, and keeps them for as long as your account exists. It uses them to know which account is yours, which cloud copy is yours and, if you share a garage, to show your name on an invite. We do not receive your Google password.</li>
+    <li>With backup on, your records (vehicles, documents, reminders, service, fuel and expense entries, and the rest of what is listed above) are encrypted on your phone and sent to the server, which keeps them in a Neon Postgres database. The database also holds, in plain form, the type of each record, a random record id and the time it was last changed.</li>
+    <li>With backup on, your files (document scans, bills, PDFs and vehicle photos) are encrypted on your phone and stored in Cloudflare R2. Each file is stored under a random id, with no name, registration number or document type.</li>
+    <li>With backup on, the server also keeps the size of each file and whether its upload finished, so it can apply the storage limits.</li>
     <li>For security and to prevent abuse, the server logs technical events, including your MyGarage account id and, when a sign-in or request fails, the IP address it came from. It also counts requests per IP address to slow down repeated attempts. Logs are kept for up to 30 days.</li>
-    <li>Cloud storage is limited to 25 MB per file and 1 GB per account. A file over a limit stays on your phone only. Files in a shared garage count towards the owner's limit.</li>
+    <li>With backup on, cloud storage is limited to 25 MB per file and 1 GB per account. A file over a limit stays on your phone only. Files in a shared garage count towards the owner's limit.</li>
   </ul>
-  <p>Sync changes only what is copied. The records on your phone remain yours, and edits on one phone reach your other phones when they sync. We use your email address to identify your account, and to match invites to garages shared with you. We do not send you marketing.</p>
+  <p>Turning backup off stops syncing. It does not delete what is already in the cloud: that copy stays until you delete your account. The records on your phone remain yours, and with backup on, edits on one phone reach your other phones when they sync. We use your email address to identify your account, and to match invites to garages shared with you. We do not send you marketing.</p>
 
   <h2>Sharing a garage (optional)</h2>
-  <p>If you are signed in, you can share a garage with other people, such as family. This is off until you invite someone. If you never share a garage and nobody invites you, nothing in this section applies to you.</p>
+  <p>You can share a garage with other people, such as family. Sharing needs backup, and the app turns it on first. This is off until you invite someone. If you never share a garage and nobody invites you, nothing in this section applies to you.</p>
   <ul>
     <li><strong>Invites.</strong> You type the email address of the person you invite and choose their access: can edit, or view only. The app sends the address, the garage name and the access to the MyGarage server, which emails the invite. The email goes through Gmail, so Google handles it as our email provider, under Google's own terms. It is sent from the name "MyGarage".</li>
     <li><strong>What an invite stores.</strong> The server keeps the invited email address (in lower case), the garage name, the inviter's name (the name on your Google account, or your email address if it has none), the access level and when the invite expires. The link in the email is stored only as a hash, not in a form that can be used.</li>
@@ -67,11 +67,43 @@
     <li><strong>Members.</strong> When someone accepts, the server records the garage, the person's account and their access in a list of members. People with can edit access can add, change and delete records in that garage. People with view only access can see everything in it and change nothing. Only the owner can invite people, change access, remove people or delete the garage.</li>
     <li><strong>What members see.</strong> Everyone with access sees the garage's vehicles, documents, scans, reminders and other records, and who owns the garage. Each member's phone keeps a copy until they leave the garage or are removed. Reminders for the garage are shown on every member's phone. A view only member can turn them off on their own phone.</li>
     <li><strong>Encryption.</strong> A shared garage's records and files are encrypted on the phone with a key made for that garage, before they are uploaded. Like your personal key, the garage key is held by the server, wrapped with our master key, and each member's phone fetches it after the server checks their access. This is not end-to-end encryption, for the reasons given above.</li>
-    <li><strong>Leaving and removal.</strong> A member can leave a garage, and the owner can remove a member. The garage is then removed from that person's phone, including its records and scans, the next time the app syncs. Signing out of the app also removes every shared garage from the phone. If you sign in again, garages you own and garages shared with you come back from the server.</li>
+    <li><strong>Leaving and removal.</strong> A member can leave a garage, and the owner can remove a member. The garage is then removed from that person's phone, including its records and scans, the next time the app syncs. Signing out of the app also removes every shared garage from the phone; they come back when you sign in again with backup on. Turning backup off keeps shared garages on the phone, but they stop updating until backup is on again.</li>
     <li><strong>Deleting a shared garage.</strong> The owner can delete a shared garage. Its records and files are then deleted from our server for everyone, its members and invites are removed, and each member's phone removes it at its next sync.</li>
     <li><strong>Deleting an account.</strong> Deleting an account deletes the shared garages that account owns, for everyone in them, along with their records, files, members and invites. It also removes that account from every garage shared with it. Records that person added to someone else's garage stay in that garage.</li>
   </ul>
   <p>Only share a garage with people you trust: they can see everything in it.</p>
+
+  <h2>MyGarage Plus (optional subscription)</h2>
+  <p>MyGarage Plus is an optional paid subscription, sold through Google Play. If you never subscribe, nothing in this section applies to you.</p>
+  <ul>
+    <li><strong>Payment.</strong> Google Play takes the payment. We never see your card, UPI or bank details.</li>
+    <li><strong>What the app sends.</strong> When you subscribe, the app gives Google Play your MyGarage account id (a random id, not your email address) with the purchase, so renewals and refunds reach the right account. It then sends the purchase token Google Play returns to the MyGarage server.</li>
+    <li><strong>What the server keeps.</strong> The server asks Google Play about the purchase and stores the purchase token, your account id, the plan, the subscription's state, when the paid period ends and whether it renews. It uses them only to decide whether your account has Plus.</li>
+    <li><strong>Updates from Google Play.</strong> Google Play tells our server about renewals, cancellations and refunds through Google Cloud Pub/Sub. Each message carries the purchase token, which the server uses to ask Google Play for the new state.</li>
+    <li><strong>On your phone.</strong> The app keeps your Plus status in Android's secure storage, so it works offline. Signing out removes it from the phone.</li>
+    <li><strong>Deleting.</strong> These records stay while your account exists and are deleted with it. Google keeps its own record of your purchases under Google's terms.</li>
+  </ul>
+
+  <h2>Inviting friends (optional)</h2>
+  <p>You can invite friends to MyGarage. When a friend you invited signs in and saves their first vehicle, you both get 30 days of Plus. If you never open Invite friends, nobody invites you and you did not install from an invite link, nothing in this section applies to you. Your own invite code is created only the first time you open Invite friends.</p>
+  <ul>
+    <li><strong>On first launch.</strong> The app asks Google Play which link it was installed from (the Play Install Referrer). It keeps only a MyGarage invite code if one is there, in Android's secure storage on your phone. Nothing else from Google Play's answer is kept or sent. The app asks once, on the first launch only.</li>
+    <li><strong>After you sign in.</strong> The app sends that code, or a code you type yourself, to the MyGarage server. When you save your first vehicle in a garage you own, the app tells the server. No vehicle details are sent for this.</li>
+    <li><strong>What the server stores.</strong> Your own invite code (created when you first open Invite friends), which account invited which (one record for each invited account), whether the reward was given, and the Plus days granted, as a start date and an end date.</li>
+    <li><strong>What the person who invited you sees.</strong> Only counts: how many friends joined, how many got Plus days, and how many days they earned. They never see who you are. You see the same counts for the friends you invite.</li>
+    <li><strong>How the reward is given.</strong> If you already pay for Plus through Google Play, the reward may be applied by moving your next Google Play charge 30 days later, through Google Play's developer API. Otherwise the days are added as free Plus time.</li>
+    <li><strong>Deleting.</strong> Deleting your account deletes your invite code, your record as an invited friend and your Plus grants. If you invited others, their records stay, with no link back to your deleted account.</li>
+  </ul>
+
+  <h2>Ads on the free plan</h2>
+  <p>The free plan shows ads as cards, at most one on a screen: at the end of the Home screen, the Documents list, the Garages list, a garage's page, and a vehicle's service and expense lists, including when these are empty. They come from Google AdMob. Ads never appear on forms, scans, document pages or notifications.</p>
+  <ul>
+    <li><strong>Who sees them.</strong> Guests and everyone on the free plan, whether backup is on or off. MyGarage Plus subscribers, and members of a garage whose owner has Plus, see no ads, and the ads component is not started on their phone.</li>
+    <li><strong>Non-personalised only.</strong> The app asks for non-personalised ads, and it does not use your phone's advertising ID (the app does not request that permission).</li>
+    <li><strong>What the app sends.</strong> Nothing from your records: no vehicles, plates, documents, names, email address or account id are put in an ad request.</li>
+    <li><strong>What Google's ads component collects.</strong> When it shows an ad, Google's Mobile Ads SDK collects and sends to Google information such as your IP address (from which Google estimates an approximate location), how you interact with the ad, device and app details, diagnostics, and an app-scoped device identifier. Google uses it to deliver and measure ads and to prevent fraud, and may share it with its advertising partners. DC Techs does not receive this data. Details are in Google's <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">AdMob data disclosure</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+    <li><strong>Avoiding ads.</strong> Subscribing to MyGarage Plus removes them.</li>
+  </ul>
 
   <h2>Encryption, and what it does not mean</h2>
   <ul>
@@ -82,24 +114,25 @@
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Camera:</strong> to take vehicle photos and scan documents and bills. Photos stay on your phone unless you share them or sign in and sync.</li>
+    <li><strong>Camera:</strong> to take vehicle photos and scan documents and bills. Photos stay on your phone unless you share them or turn on backup.</li>
     <li><strong>Notifications:</strong> to show renewal and service reminders. These are scheduled on your phone, not sent from a server.</li>
-    <li><strong>Internet:</strong> used for sign-in and cloud sync if you choose them, by the Google components described below, and to open DigiLocker when you ask. Without sign-in, the app does not use it to send your records anywhere.</li>
+    <li><strong>Internet:</strong> used for sign-in, for cloud sync if you turn on backup, by the Google components described below, to load ads on the free plan, to ask our server whether this version of the app needs an update (the request carries no account or record details), and to open DigiLocker when you ask. With backup off, the app does not use it to send your records anywhere.</li>
   </ul>
+  <p>The Google Play Install Referrer library adds a permission, <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code>, so the app can ask Google Play which link it was installed from. Android does not ask you about it, and it gives the app no access to your data.</p>
   <p>Photos and files are chosen through Android's system pickers, so the app sees only the items you pick. The app does not use your location, microphone or contacts.</p>
 
   <h2>Google services</h2>
   <p>MyGarage uses Google's ML Kit to read details from your scans on your phone (dates, and an insurance policy's number, insurer and premium) and the date, time and total from bills, and the document scanner in Google Play services to capture pages. Google states that ML Kit processes images and text on your device and does not send them or the results to its servers.</p>
   <p>Google's components do send technical data to Google over an encrypted connection, for diagnostics and usage analytics. This includes device model and Android version, app name and version, identifiers for the app installation or device, performance and error information, image format and size, and which features were used. They may also contact Google to download updates. DC Techs does not receive this data. Google's handling of it is described in the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-  <p>If you sign in, Google Sign-In also handles that step under Google's own terms. Google Play, which installs the app, handles data under its own terms.</p>
+  <p>Google Sign-In handles the sign-in step under Google's own terms. Google Play, which installs the app, handles data under its own terms.</p>
 
   <h2>Android backup</h2>
   <p>MyGarage turns off Android's automatic cloud backup. Nothing from the app is copied to your Google account by Android backup.</p>
-  <p>If you do not sign in, your records and scans cannot be restored if you lose your phone, change phones or uninstall the app. If you sign in, you can restore them by signing in again on the new phone.</p>
+  <p>With backup off, your records and scans cannot be restored if you lose your phone, change phones or uninstall the app. With backup on, you can restore them by signing in again on the new phone.</p>
 
   <h2>When your information leaves the app</h2>
-  <p>Without sign-in, this happens only when you choose it. If you tap Share on a document, Android's share sheet sends it to the app you pick, and that app's own privacy terms then apply. Open in DigiLocker opens the DigiLocker website, which is not run by us.</p>
-  <p>With sign-in, your encrypted records and files also go to our server and storage as described above. If you share a garage, its records and files also go to the people you invite, and an invite email goes to the address you type, through Gmail. We do not give your data to anyone else. They are held by the services we use to run sync: <a href="https://neon.com/privacy-policy">Neon</a> (database), <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (file storage), and Amazon Web Services (EC2), which hosts the server. Each handles data under its own terms.</p>
+  <p>With backup off, your records and files leave the phone only when you choose it. If you tap Share on a document, Android's share sheet sends it to the app you pick, and that app's own privacy terms then apply. Open in DigiLocker opens the DigiLocker website, which is not run by us.</p>
+  <p>With backup on, your encrypted records and files also go to our server and storage as described above. If you share a garage, its records and files also go to the people you invite, and an invite email goes to the address you type, through Gmail. We do not give your data to anyone else. They are held by the services we use to run sync: <a href="https://neon.com/privacy-policy">Neon</a> (database), <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (file storage), and Amazon Web Services (EC2), which hosts the server. If you subscribe to Plus, Google Play and Google Cloud Pub/Sub handle the purchase and its updates, as described above. On the free plan, Google's ads component sends Google the data described under "Ads on the free plan". Each handles data under its own terms.</p>
 
   <h2>How your information is protected</h2>
   <ul>
@@ -117,14 +150,14 @@
     <li>Deleted records are hidden and can stay in the encrypted database until you remove the app's data.</li>
     <li>To remove everything on the phone, uninstall the app or clear its storage in your phone's settings. This cannot be undone.</li>
   </ul>
-  <p>In the cloud, your data stays until you delete your account.</p>
+  <p>In the cloud, your data stays until you delete your account. Turning backup off or signing out does not remove it.</p>
   <ul>
-    <li><strong>Delete your account in the app:</strong> open Settings, then Account, then "Delete account and cloud data". The server deletes your stored files, then your account, sign-in tokens, synced records and file entries from our live database and file storage straight away. If you own shared garages, they are deleted for everyone in them, and the app warns you first that garages you share are deleted for everyone in them. Your memberships in other people's garages are removed. Copies in our providers' backups expire on their schedule (up to 30 days). This cannot be undone. Before it starts, the app asks whether to keep or remove the copy on your phone.</li>
+    <li><strong>Delete your account in the app:</strong> open Settings, then Account, then "Delete account and cloud data". The server deletes your stored files, then your account, sign-in tokens, synced records, file entries and any invite code, referral record and Plus grants from our live database and file storage straight away. If you own shared garages, they are deleted for everyone in them, and the app warns you first that garages you share are deleted for everyone in them. Your memberships in other people's garages are removed. Copies in our providers' backups expire on their schedule (up to 30 days). This cannot be undone. Before it starts, the app asks whether to keep or remove the copy on your phone.</li>
     <li><strong>Deleting a record or file in the app</strong> does not remove it from the cloud at once. A deleted record stays in the cloud as an encrypted entry (its id, the time it was deleted and its last encrypted version) until you delete your account. A deleted file is removed from cloud storage.</li>
     <li><strong>Signing out</strong> does not delete your cloud copy. It asks whether to keep or remove your personal data on your phone, and always removes shared garages from the phone.</li>
     <li><strong>No app?</strong> Email <a href="mailto:dc.techs.in@gmail.com">dc.techs.in@gmail.com</a> from the address on your account, and we will delete your cloud data within 30 days. The <a href="delete-account.html">account deletion page</a> has the steps.</li>
     <li>Sign-in tokens expire on their own after about 90 days.</li>
-    <li>Server logs are deleted on their own schedule, see "Signing in and cloud sync" above.</li>
+    <li>Server logs are deleted on their own schedule, see "Signing in and backup (both optional)" above.</li>
   </ul>
   <p>You can view and correct your information in the app at any time.</p>
 
