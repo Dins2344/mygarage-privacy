@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>MyGarage Privacy Policy</h1>
-  <p class="meta">Effective 26 November 2026</p>
+  <p class="meta">Effective 12 December 2026</p>
 
   <p>This policy explains how the MyGarage Android app, made by DC Techs, handles your information. You can use MyGarage as a guest or sign in with Google. Signing in gives DC Techs your Google account's email address, name and id. Your records and files stay on your phone, and DC Techs cannot see them, unless you sign in and turn on Backup and sync. With backup on, they are copied to our server so you can restore them on a new phone. This policy covers both cases.</p>
 
@@ -89,10 +89,12 @@
   <ul>
     <li><strong>On first launch.</strong> The app asks Google Play which link it was installed from (the Play Install Referrer). It keeps only a MyGarage invite code if one is there, in Android's secure storage on your phone. Nothing else from Google Play's answer is kept or sent. The app asks once, on the first launch only.</li>
     <li><strong>After you sign in.</strong> The app sends that code, or a code you type yourself, to the MyGarage server. When you save your first vehicle in a garage you own, the app tells the server. No vehicle details are sent for this.</li>
+    <li><strong>Checking the phone.</strong> When you use an invite code, the app asks Google Play Integrity whether it is the real MyGarage from Google Play on a genuine Android phone, and sends Google's answer to the MyGarage server with the code. Google receives information about the app and your phone to give that answer, under Google's privacy policy. Our server asks Google to read the answer, keeps only whether the check passed, with your account id, in its logs, and stores nothing else from it.</li>
     <li><strong>What the server stores.</strong> Your own invite code (created when you first open Invite friends), which account invited which (one record for each invited account), whether the reward was given, and the Plus days granted, as a start date and an end date.</li>
     <li><strong>What the person who invited you sees.</strong> Only counts: how many friends joined, how many got Plus days, and how many days they earned. They never see who you are. You see the same counts for the friends you invite.</li>
     <li><strong>How the reward is given.</strong> If you already pay for Plus through Google Play, the reward may be applied by moving your next Google Play charge 30 days later, through Google Play's developer API. Otherwise the days are added as free Plus time.</li>
-    <li><strong>Deleting.</strong> Deleting your account deletes your invite code, your record as an invited friend and your Plus grants. If you invited others, their records stay, with no link back to your deleted account.</li>
+    <li><strong>Deleting.</strong> Deleting your account deletes your invite code, your record as an invited friend and your Plus grants. If you invited others, their records stay, with no link back to your deleted account. If you delete your account within 5 days of getting the reward, the person who invited you also loses the 30 days they got for you, unless those days already moved their Google Play charge.</li>
+    <li><strong>What stays after deleting.</strong> The server keeps a one-way hash (SHA-256) of your Google account id, with no end date, so the same Google account cannot use an invite code again. It holds no email address, name or records.</li>
   </ul>
 
   <h2>Ads on the free plan</h2>
@@ -119,6 +121,7 @@
     <li><strong>Internet:</strong> used for sign-in, for cloud sync if you turn on backup, by the Google components described below, to load ads on the free plan, to ask our server whether this version of the app needs an update (the request carries no account or record details), and to open DigiLocker when you ask. With backup off, the app does not use it to send your records anywhere.</li>
   </ul>
   <p>The Google Play Install Referrer library adds a permission, <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code>, so the app can ask Google Play which link it was installed from. Android does not ask you about it, and it gives the app no access to your data.</p>
+  <p>The screen-capture module adds a permission, <code>android.permission.DETECT_SCREEN_CAPTURE</code> (Android 14 and later). Android does not ask you about it, and it gives the app no access to your screenshots. Document screens block screenshots and screen recording, and show blank in the recent apps list, so your papers are not saved by accident.</p>
   <p>Photos and files are chosen through Android's system pickers, so the app sees only the items you pick. The app does not use your location, microphone or contacts.</p>
 
   <h2>Google services</h2>

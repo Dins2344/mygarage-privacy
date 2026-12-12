@@ -45,7 +45,7 @@
     <li>Your encrypted files (document scans, PDFs and vehicle photos) in cloud storage</li>
     <li>Your synced records, stored encrypted, including entries for records you had already deleted in the app</li>
     <li>Your account, including your Google account id, email address and name, your encryption key and any MyGarage Plus subscription details</li>
-    <li>Your invite code if you opened Invite friends, your record as an invited friend, and any Plus days granted to you for invites. If you invited others, their records stay, with no link back to your deleted account.</li>
+    <li>Your invite code if you opened Invite friends, your record as an invited friend, and any Plus days granted to you for invites. If you invited others, their records stay, with no link back to your deleted account. If you delete it within 5 days of getting an invite reward, the person who invited you loses the 30 days they got for you.</li>
     <li>Your sign-in tokens and the list of your cloud files</li>
     <li>Shared garages your account owns, for everyone in them: their records, files, members and invites. The app warns you first that garages you share are deleted for everyone in them.</li>
     <li>Your membership in garages other people shared with you. The records you added there stay in those garages.</li>
@@ -56,6 +56,7 @@
   <ul>
     <li>The copy on your phone, unless you choose to remove it. Shared garages are always removed from the phone. Deleting the account does not delete your Google account.</li>
     <li>Data you shared out of the app, which is held by whoever you sent it to.</li>
+    <li>A one-way hash (SHA-256) of your Google account id, kept so the same Google account cannot use an invite code again. It holds no email address, name or records. As a guest there is nothing to keep.</li>
     <li>Copies in our providers' backups, until they expire.</li>
     <li>Server logs, which can hold your account id or, when a sign-in or request fails, an IP address. They are kept for up to 30 days.</li>
   </ul>
